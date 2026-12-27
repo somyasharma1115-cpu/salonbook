@@ -114,3 +114,9 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'local-testing-only')
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.pythonanywhere.com']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+ALLOWED_HOSTS.append('.vercel.app')
+
+if os.environ.get('DATABASE_URL'):
+    import dj_database_url
+    DATABASES = {'default': dj_database_url.config()}
